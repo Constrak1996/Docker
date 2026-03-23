@@ -1,0 +1,11 @@
+factorio_1:
+  image: factoriotools/factorio
+  ports:
+    - "34197:34197/udp"
+  volumes:
+   - C:\Users\babun\FactorioDocker:/factorio
+   - C:\Users\babun\FactorioDocker:/server-settings.json
+  environment:
+    - INSTANCE_NAME=Docker Server
+    - INSTANCE_DESC=Headless Monkey
+  entrypoint: /bin/sh -c "mkdir -p /factorio/config && envsubst < /server-settings.json > /factorio/config/server-settings.json && exec /docker-entrypoint.sh"

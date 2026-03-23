@@ -1,0 +1,16 @@
+version: '3.3'
+services:
+    avorion-docker:
+        image: rfvgyhn/avorion 
+        container_name: avorion
+        volumes:
+            - './data:/home/steam/.avorion/galaxies/avorion_galaxy'
+            - './data:/home/steam/.avorion/backups'
+        ports:
+            - '27000:27000'
+            - '27000:27000/udp'
+            - '27003:27003'
+            - '27003:27003/udp'
+            - '27020:27020'
+            - '27022:27022'
+        restart: unless-stopped

@@ -1,0 +1,18 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    pull_policy: daily
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    environment:
+      TYPE: "AUTO_CURSEFORGE"
+      CF_API_KEY: "$$2a$$10$$0FkJYnsX2VRwM/d3Hy/Hc.P/3Vx4QC5Og0luys925YrBHmSu3Gfmy"
+      CF_PAGE_URL: https://www.curseforge.com/minecraft/modpacks/atm-all-the-magic/files/2672107
+      MEMORY: 4G
+      EULA: "TRUE"
+    volumes:
+      # attach the relative directory 'data' to the container's /data path
+      - C:\Users\babun\MinecraftDocker:/data
+    restart: on-failure:3
